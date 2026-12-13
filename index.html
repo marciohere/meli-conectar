@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Conectar Mercado Livre</title>
+<style>body{font-family:system-ui;margin:40px;max-width:720px}code{display:block;padding:16px;background:#f3f3f3;word-break:break-all}button{padding:10px 16px}</style>
+</head>
+<body>
+<h1>Código de autorização</h1>
+<p>Esta página só mostra o código que veio na barra de endereço. Ela não envia nada para nenhum servidor.</p>
+<code id="codigo">Nenhum código na barra de endereço.</code>
+<p><button id="copiar">Copiar código</button></p>
+<p>Cole o código no Terminal do seu Mac, no programa conector local. Não cole em chat.</p>
+<script>
+const params = new URLSearchParams(location.search);
+const code = params.get('code');
+if (code) document.getElementById('codigo').textContent = code;
+document.getElementById('copiar').onclick = async () => {
+  if (code) { await navigator.clipboard.writeText(code); alert('Código copiado.'); }
+};
+</script>
+</body>
+</html>
